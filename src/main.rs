@@ -1,7 +1,7 @@
 use std::io;
 
 
-fn input_cmd() -> i32 {
+fn input_cmd() -> f32 {
     let mut input = String::new();
     io::stdin().read_line(&mut input).expect("ошибка ввода");
     let number = input.trim().parse().expect("вы ввели не число ");
@@ -10,26 +10,21 @@ fn input_cmd() -> i32 {
 
 
 fn main() {
-    println!("Введите 1 число: ");
-    let input_num1: i32 = input_cmd();
+    println!("Введите свой вес: ");
+    let weight: f32 = input_cmd(); // Вес
 
-    println!("Введите 2 число: ");
-    let input_num2: i32 = input_cmd();
+    println!("Введите свой рост: ");
+    let height: f32 = input_cmd(); // Рост
 
-    println!("Выберите действие: 1: +\n2: -\n3: *\n4: /");
-    let input_action: i32 = input_cmd();
+    let bmi = weight / (height * height);
 
-    let number1: i32 = input_num1;
-    let number2: i32 = input_num2;
-
-    let result: i32 = input_action;
-
-    match result 
-    {
-        1 => println!("Вывод: {}", number1 + number2),
-        2 => println!("Вывод: {}", number1 - number2),
-        3 => println!("Вывод: {}", number1 * number2),
-        4 => println!("Вывод: {}", number1 / number2),
-        _ => println!("Неизвестное действие")
+    if bmi <= 18.5 {
+        println!("Ты скелет");
+    } else if bmi > 18.5 && bmi < 24.9 {
+        println!("нормальный вес");
+    } else if bmi > 25.0 && bmi < 29.9 {
+        println!("избыточный вес");
+    } else if bmi > 30.0 {
+        println!("ожирение ");
     }
 }
