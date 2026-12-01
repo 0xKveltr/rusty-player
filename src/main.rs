@@ -3,8 +3,8 @@ use std::io;
 
 fn input_cmd() -> i32 {
     let mut input = String::new();
-    io::stdin().read_line(&mut input).expect("ошибка");
-    let number = input.trim().parse().expect("ошибка");
+    io::stdin().read_line(&mut input).expect("ошибка ввода");
+    let number = input.trim().parse().expect("вы ввели не число ");
     number
 }
 
